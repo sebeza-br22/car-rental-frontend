@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+      .admin-auth-page{min-height:100vh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(420px,.95fr);background:#f3f6fb;color:#0f172a;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+      .admin-auth-showcase{position:relative;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:clamp(32px,5vw,76px);background:radial-gradient(circle at 82% 18%,rgba(96,165,250,.3),transparent 28%),linear-gradient(145deg,#0b1220 0%,#102849 55%,#1d4ed8 130%);color:#fff}
+      .admin-auth-showcase:after{content:"";position:absolute;width:420px;height:420px;right:-170px;bottom:-180px;border:1px solid rgba(255,255,255,.16);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.035),0 0 0 95px rgba(255,255,255,.025)}
+      .admin-auth-brand{position:relative;z-index:1;font-size:24px;font-weight:900;letter-spacing:-1px}.admin-auth-brand span{color:#60a5fa}
+      .admin-auth-copy{position:relative;z-index:1;max-width:570px;margin:70px 0}.admin-auth-kicker{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;color:#93c5fd;font-size:12px;font-weight:850;letter-spacing:2px;text-transform:uppercase}.admin-auth-kicker:before{content:"";width:24px;height:2px;background:#60a5fa}
+      .admin-auth-copy h1{margin:0 0 22px;font-size:clamp(38px,4.5vw,64px);line-height:1.04;letter-spacing:-2.5px;color:#fff}.admin-auth-copy h1 span{color:#93c5fd}.admin-auth-copy>p{max-width:460px;margin:0;color:#cbd5e1;font-size:16px;line-height:1.8}
+      .admin-auth-benefits{display:grid;gap:14px;position:relative;z-index:1}.admin-auth-benefit{display:flex;align-items:center;gap:13px;color:#dbeafe;font-size:14px}.admin-auth-benefit-icon{display:grid;place-items:center;width:36px;height:36px;border:1px solid rgba(255,255,255,.15);border-radius:11px;background:rgba(255,255,255,.08);font-size:16px}
+      .admin-auth-main{display:flex;align-items:center;justify-content:center;padding:38px 26px}.admin-auth-card{width:min(100%,480px);padding:clamp(27px,4vw,44px);border:1px solid #e4eaf3;border-radius:24px;background:#fff;box-shadow:0 24px 70px rgba(15,23,42,.09)}
+      .admin-auth-lock{display:grid;place-items:center;width:54px;height:54px;margin-bottom:23px;border-radius:17px;background:#eff6ff;color:#2563eb;font-size:25px}.admin-auth-card h2{margin:0 0 10px;color:#111827;font-size:30px;letter-spacing:-.8px}.admin-auth-intro{margin:0 0 30px;color:#64748b;font-size:14px;line-height:1.7}
+      .admin-auth-card .form-group{display:flex;flex-direction:column;gap:9px;margin:0 0 23px}.admin-auth-card label{color:#334155;font-size:13px;font-weight:750}.admin-auth-card input{box-sizing:border-box;width:100%;height:51px;padding:0 15px;border:1px solid #d9e2ee;border-radius:11px;background:#fff;color:#0f172a;font:inherit;outline:none;transition:border-color .2s,box-shadow .2s}.admin-auth-card input:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.12)}
+      .admin-auth-submit{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:7px;border:0;border-radius:11px;background:#2563eb;color:#fff;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(37,99,235,.18);transition:background .2s,transform .2s}.admin-auth-submit:hover{background:#1d4ed8;transform:translateY(-1px)}
+      .admin-auth-demo{margin-top:26px;padding:16px 17px;border:1px solid #dbeafe;border-radius:13px;background:#f8fbff}.admin-auth-demo-title{display:flex;align-items:center;gap:8px;margin:0 0 10px;color:#1e40af;font-size:12px;font-weight:850;letter-spacing:.4px;text-transform:uppercase}.admin-auth-demo p{margin:5px 0;color:#475569;font-size:13px;overflow-wrap:anywhere}.admin-auth-demo strong{color:#1e293b}.admin-auth-back{display:flex;justify-content:center;margin-top:23px;color:#2563eb;font-size:14px;font-weight:750;text-decoration:none}.admin-auth-back:hover{text-decoration:underline}
+      @media(max-width:850px){.admin-auth-page{grid-template-columns:1fr}.admin-auth-showcase{min-height:290px;padding:28px 26px}.admin-auth-copy{margin:42px 0 28px}.admin-auth-copy h1{font-size:clamp(36px,8vw,52px)}.admin-auth-benefits{display:none}.admin-auth-main{padding:28px 18px 40px}}
+      @media(max-width:480px){.admin-auth-showcase{min-height:245px}.admin-auth-copy{margin:34px 0 10px}.admin-auth-copy>p{font-size:14px}.admin-auth-card{padding:25px 21px;border-radius:19px}.admin-auth-card h2{font-size:26px}}
+    </style>
+</head>
+<body>
+  <main class="admin-auth-page">
+    <section class="admin-auth-showcase" aria-label="CarRent administration">
+      <div class="admin-auth-brand">CAR<span>RENT</span></div>
+      <div class="admin-auth-copy">
+        <p class="admin-auth-kicker">Administration portal</p>
+        <h1>Everything in<br>one <span>place.</span></h1>
+        <p>Manage your fleet, review reservations, and keep every journey running smoothly from your CarRent dashboard.</p>
+      </div>
+      <div class="admin-auth-benefits">
+        <div class="admin-auth-benefit"><span class="admin-auth-benefit-icon">✓</span> Manage vehicles and availability</div>
+        <div class="admin-auth-benefit"><span class="admin-auth-benefit-icon">▦</span> Review bookings and payments</div>
+        <div class="admin-auth-benefit"><span class="admin-auth-benefit-icon">↗</span> Keep your rental operation organized</div>
+      </div>
+    </section>
+    <section class="admin-auth-main">
+      <div class="admin-auth-card">
+        <div class="admin-auth-lock" aria-hidden="true">♙</div>
+        <h2>Welcome, Admin</h2>
+        <p class="admin-auth-intro">Sign in with your administrator credentials to continue to the CarRent dashboard.</p>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminEmail">Email address</label>
+            <input type="email" id="adminEmail" placeholder="admin@carrent.com" autocomplete="username" required>
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="admin-auth-submit">Sign in to dashboard <span aria-hidden="true">&nbsp; →</span></button>
+        </form>
+        <div class="admin-auth-demo">
+          <p class="admin-auth-demo-title"><span aria-hidden="true">ⓘ</span> Demo administrator account</p>
+          <p>Email: <strong>admin@carrent.com</strong></p>
+          <p>Password: <strong>admin123</strong></p>
+        </div>
+        <a href="login.html" class="admin-auth-back">← Return to customer login</a>
+      </div>
+    </section>
+  </main>
+
+<script>
+
+const adminLoginForm =
+    document.getElementById("adminLoginForm");
+
+
+adminLoginForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+
+    const email =
+        document.getElementById("adminEmail")
+        .value
+        .trim()
+        .toLowerCase();
+
+
+    const password =
+        document.getElementById("adminPassword")
+        .value;
+
+
+    /*
+        Demo admin credentials.
+
+        This is suitable for the frontend
+        school/project demonstration only.
+    */
+
+    if (
+        email === "admin@carrent.com" &&
+        password === "admin123"
+    ) {
+
+        const adminUser = {
+
+            id: "ADMIN-001",
+
+            name: "CarRent Administrator",
+
+            email: "admin@carrent.com",
+
+            role: "admin"
+
+        };
+
+
+        localStorage.setItem(
+            "carRentCurrentUser",
+            JSON.stringify(adminUser)
+        );
+
+
+        window.location.href = "admin.html";
+
+    }
+
+    else {
+
+        alert(
+            "Invalid admin email or password."
+        );
+
+    }
+
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="register-page-body">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- REGISTER HEADER -->
+    <section class="cars-header">
+
+        <h1>Create Account</h1>
+
+        <p>
+            Register to manage your car rentals.
+        </p>
+
+    </section>
+
+
+    <!-- REGISTER PAGE -->
+    <main class="booking-page">
+
+        <div class="booking-container">
+
+            <form id="registerForm">
+
+                <h2>Register</h2>
+
+
+                <!-- FULL NAME -->
+                <div class="form-group">
+
+                    <label for="registerName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="registerEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="registerPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Create a password"
+                    >
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+                <div class="form-group">
+
+                    <label for="confirmPassword">
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                    >
+
+                </div>
+
+
+                <!-- REGISTER BUTTON -->
+                <button
+                    type="submit"
+                    class="rent-btn"
+                >
+                    Create Account
+                </button>
+
+
+                <!-- LOGIN LINK -->
+                <p style="text-align: center; margin-top: 20px;">
+
+                    Already have an account?
+
+                    <a
+                        href="login.html"
+                        style="color: #2563eb; font-weight: bold;"
+                    >
+                        Login here
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- REGISTER SCRIPT -->
+    <script>
+
+        // ==========================================
+        // REGISTER FORM
+        // ==========================================
+
+        const registerForm =
+            document.getElementById("registerForm");
+
+
+        registerForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            // ==========================================
+            // GET FORM INFORMATION
+            // ==========================================
+
+            const name =
+                document.getElementById("registerName")
+                    .value.trim();
+
+            const email =
+                document.getElementById("registerEmail")
+                    .value.trim()
+                    .toLowerCase();
+
+            const password =
+                document.getElementById("registerPassword")
+                    .value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword")
+                    .value;
+
+
+            // ==========================================
+            // VALIDATION
+            // ==========================================
+
+            if (
+                name === "" ||
+                email === "" ||
+                password === "" ||
+                confirmPassword === ""
+            ) {
+
+                alert("Please fill in all the fields.");
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // CHECK EMAIL
+            // ==========================================
+
+            const emailPattern =
+                /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+            if (!emailPattern.test(email)) {
+
+                alert("Please enter a valid email address.");
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // CHECK PASSWORD LENGTH
+            // ==========================================
+
+            if (password.length < 6) {
+
+                alert(
+                    "Password must be at least 6 characters long."
+                );
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // CHECK PASSWORD MATCH
+            // ==========================================
+
+            if (password !== confirmPassword) {
+
+                alert("Passwords do not match.");
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // GET EXISTING USERS
+            // ==========================================
+
+            const existingUsers =
+                JSON.parse(
+                    localStorage.getItem("carRentUsers")
+                ) || [];
+
+
+            // ==========================================
+            // CHECK FOR DUPLICATE EMAIL
+            // ==========================================
+
+            const userExists =
+                existingUsers.some(function (user) {
+
+                    return user.email === email;
+
+                });
+
+
+            if (userExists) {
+
+                alert(
+                    "An account with this email already exists."
+                );
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // CREATE NEW USER
+            // ==========================================
+
+            const newUser = {
+
+                id:
+                    "USER-" +
+                    Math.floor(
+                        100000 +
+                        Math.random() * 900000
+                    ),
+
+                name: name,
+
+                email: email,
+
+                password: password,
+
+                role: "customer"
+
+            };
+
+
+            // ==========================================
+            // SAVE USER
+            // ==========================================
+
+            existingUsers.push(newUser);
+
+            localStorage.setItem(
+                "carRentUsers",
+                JSON.stringify(existingUsers)
+            );
+
+
+            // ==========================================
+            // SUCCESS
+            // ==========================================
+
+            alert(
+                "Account created successfully! Please login."
+            );
+
+
+            // Go to login page
+            window.location.href =
+                "login.html";
+
+        });
+
+    </script>
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

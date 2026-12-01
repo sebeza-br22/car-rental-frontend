@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | CarRent</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="info-page contact-page">
+  <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="contact-hero-copy">
+        <span class="info-eyebrow">WE'RE HERE TO HELP</span>
+        <h1>Let's get you<br><span>on your way.</span></h1>
+        <p>Have a question about a car, your booking, or the next step? Send us a message and we'll help you find your way forward.</p>
+        <div class="contact-trust"><span>✓</span> Clear answers. Helpful support. Smoother journeys.</div>
+      </div>
+      <div class="contact-hero-art">
+        <img src="images/car2.jpg" alt="Car ready for your next journey">
+        <div class="contact-art-badge"><span class="contact-art-dot"></span><div><strong>Need a hand?</strong><small>We're happy to help.</small></div></div>
+      </div>
+    </section>
+
+    <section class="contact-layout">
+      <div class="contact-side">
+        <span class="info-eyebrow">GET IN TOUCH</span>
+        <h2>Tell us what<br>you need.</h2>
+        <p>Choose the easiest way to get started. Include your booking reference if your question is about an existing reservation.</p>
+        <div class="contact-detail-card">
+          <div class="contact-detail-icon">✉</div>
+          <div><strong>Send a message</strong><span>Use the form and include a reply address.</span></div>
+        </div>
+        <div class="contact-detail-card">
+          <div class="contact-detail-icon">◷</div>
+          <div><strong>Booking support</strong><span>Share your dates and selected vehicle so we can understand your question.</span></div>
+        </div>
+        <div class="contact-help-note"><strong>Quick tip</strong><p>For booking questions, having your car name, pickup date, and return date ready can help us understand the issue faster.</p></div>
+      </div>
+
+      <div class="contact-form-card">
+        <div class="contact-form-heading"><h2>Send us a message</h2><p>Fields marked with * are required.</p></div>
+        <form id="contactForm">
+          <div class="contact-form-row">
+            <div class="form-group"><label for="contactName">Your name *</label><input id="contactName" name="name" type="text" placeholder="e.g. Alex M." required></div>
+            <div class="form-group"><label for="contactEmail">Email address *</label><input id="contactEmail" name="email" type="email" placeholder="you@example.com" required></div>
+          </div>
+          <div class="form-group"><label for="contactTopic">What can we help with? *</label>
+            <select id="contactTopic" name="topic" required>
+              <option value="">Choose a topic</option><option>Booking question</option><option>Car availability</option><option>Payment question</option><option>Website feedback</option><option>Other</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="contactReference">Booking reference <span>(optional)</span></label><input id="contactReference" name="reference" type="text" placeholder="If you have an existing booking"></div>
+          <div class="form-group"><label for="contactMessage">Your message *</label><textarea id="contactMessage" name="message" rows="5" placeholder="Tell us a little about how we can help..." required></textarea></div>
+          <button class="info-primary-btn contact-submit" type="submit">Review message <span aria-hidden="true">→</span></button>
+          <p class="contact-form-disclaimer">This demo form prepares your message in your email app; it does not send or store messages on a server.</p>
+          <div id="contactFeedback" class="contact-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="contact-bottom-banner">
+      <div><span class="info-eyebrow">LET'S KEEP YOU MOVING</span><h2>Still looking for your ride?</h2><p>Explore the fleet and find a vehicle for your plans.</p></div>
+      <a class="info-primary-btn" href="cars.html">Browse available cars <span aria-hidden="true">→</span></a>
+    </section>
+  </main>
+
+  <footer class="info-footer">
+    <a class="logo" href="index.html">CAR<span>RENT</span></a>
+    <p>Good journeys start with a great ride.</p>
+    <div><a href="about.html">About</a><a href="contact.html">Contact</a><a href="cars.html">Browse cars</a></div>
+    <small>© 2026 CarRent. All rights reserved.</small>
+  </footer>
+
+  
+<script src="js/site-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmed - CarRent</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.confirmation-wrap{max-width:760px;margin:70px auto;padding:30px 20px}
+.confirmation-card{background:#fff;border-radius:20px;padding:42px 34px;text-align:center;box-shadow:0 14px 45px rgba(15,23,42,.1)}
+.confirmation-icon{width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#dcfce7;color:#15803d;font-size:42px;margin:0 auto 20px}
+.confirmation-card h1{margin:0 0 12px;color:#111827}.confirmation-card p{color:#64748b;line-height:1.65}
+.confirmation-details{margin:24px auto;text-align:left;background:#f8fafc;border-radius:12px;padding:18px;max-width:500px}
+.confirmation-details p{margin:8px 0;color:#334155}
+.confirmation-card .rent-btn{display:inline-block;text-decoration:none;margin:8px}
+</style>
+</head>
+<body class="confirmation-page-body">
+<header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+<main class="confirmation-wrap">
+<section class="confirmation-card">
+<div class="confirmation-icon">✓</div>
+<h1>Booking Confirmed!</h1>
+<p>Thank you for booking with CarRent. Your payment has been recorded and your reservation is confirmed.</p>
+<div class="confirmation-details" id="confirmationDetails">Loading your booking details…</div>
+<a class="rent-btn" href="cars.html">Browse More Cars</a>
+<a class="rent-btn" href="history.html">View Rental History</a>
+</section>
+</main>
+<footer><p>© 2026 CarRent. All rights reserved.</p></footer>
+
+<script src="js/site-nav.js"></script>
+</body></html>

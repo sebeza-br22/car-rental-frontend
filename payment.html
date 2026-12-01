@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="payment-page-body">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- PAYMENT HEADER -->
+    <section class="cars-header">
+
+        <h1>Payment</h1>
+
+        <p>
+            Complete your payment to confirm your reservation.
+        </p>
+
+    </section>
+
+
+    <!-- PAYMENT PAGE -->
+    <main class="payment-page">
+
+        <div class="payment-container">
+
+            <!-- BOOKING SUMMARY -->
+            <div class="payment-summary">
+
+                <h2>
+                    Booking Summary
+                </h2>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Booking Reference
+                    </strong>
+
+                    <span id="paymentReference">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Customer Name
+                    </strong>
+
+                    <span id="paymentName">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Selected Car
+                    </strong>
+
+                    <span id="paymentCar">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Pickup Date
+                    </strong>
+
+                    <span id="paymentPickup">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Return Date
+                    </strong>
+
+                    <span id="paymentReturn">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Daily Rate
+                    </strong>
+
+                    <span id="paymentDailyRate">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Rental Days
+                    </strong>
+
+                    <span id="paymentRentalDays">
+                        -
+                    </span>
+
+                </div>
+
+
+                <div class="payment-row">
+
+                    <strong>
+                        Total Price
+                    </strong>
+
+                    <span id="paymentTotalPrice">
+                        -
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT FORM -->
+            <form id="paymentForm">
+
+                <h2>
+                    Payment Information
+                </h2>
+
+
+                <div class="form-group">
+
+                    <label for="cardName">
+                        Name on Card
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cardName"
+                        placeholder="Enter name on card"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="cardNumber">
+                        Card Number
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cardNumber"
+                        placeholder="1234 5678 9012 3456"
+                        maxlength="19"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="expiryDate">
+                            Expiry Date
+                        </label>
+
+                        <input
+                            type="text"
+                            id="expiryDate"
+                            placeholder="MM/YY"
+                            maxlength="5"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="cvv">
+                            CVV
+                        </label>
+
+                        <input
+                            type="password"
+                            id="cvv"
+                            placeholder="123"
+                            maxlength="3"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="rent-btn payment-btn"
+                >
+                    Pay & Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- PAYMENT SCRIPT -->
+    <script>
+
+        // ==========================================
+        // GET SAVED BOOKING
+        // ==========================================
+
+        const savedBooking =
+            localStorage.getItem("carRentBooking");
+
+
+        // ==========================================
+        // CHECK BOOKING
+        // ==========================================
+
+        if (!savedBooking) {
+
+            alert(
+                "No booking information found."
+            );
+
+            window.location.href =
+                "cars.html";
+
+        }
+
+
+        // Convert saved booking into an object
+        const bookingData =
+            JSON.parse(savedBooking);
+
+
+        // ==========================================
+        // DISPLAY BOOKING INFORMATION
+        // ==========================================
+
+        document.getElementById(
+            "paymentReference"
+        ).textContent =
+            bookingData.reference;
+
+
+        document.getElementById(
+            "paymentName"
+        ).textContent =
+            bookingData.fullName;
+
+
+        document.getElementById(
+            "paymentCar"
+        ).textContent =
+            bookingData.selectedCar;
+
+
+        document.getElementById(
+            "paymentPickup"
+        ).textContent =
+            bookingData.pickupDate;
+
+
+        document.getElementById(
+            "paymentReturn"
+        ).textContent =
+            bookingData.returnDate;
+
+
+        // ==========================================
+        // DISPLAY PRICING
+        // ==========================================
+
+        document.getElementById(
+            "paymentDailyRate"
+        ).textContent =
+            "$" + bookingData.dailyRate + "/day";
+
+
+        document.getElementById(
+            "paymentRentalDays"
+        ).textContent =
+            bookingData.rentalDays + " day(s)";
+
+
+        document.getElementById(
+            "paymentTotalPrice"
+        ).textContent =
+            "$" + bookingData.totalPrice;
+
+
+        // ==========================================
+        // PAYMENT FORM
+        // ==========================================
+
+        const paymentForm =
+            document.getElementById(
+                "paymentForm"
+            );
+
+
+        paymentForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                // ==========================================
+                // GET PAYMENT INFORMATION
+                // ==========================================
+
+                const cardName =
+                    document
+                        .getElementById("cardName")
+                        .value
+                        .trim();
+
+
+                const cardNumber =
+                    document
+                        .getElementById("cardNumber")
+                        .value
+                        .trim();
+
+
+                const expiryDate =
+                    document
+                        .getElementById("expiryDate")
+                        .value
+                        .trim();
+
+
+                const cvv =
+                    document
+                        .getElementById("cvv")
+                        .value
+                        .trim();
+
+
+                // ==========================================
+                // CHECK REQUIRED FIELDS
+                // ==========================================
+
+                if (
+                    cardName === "" ||
+                    cardNumber === "" ||
+                    expiryDate === "" ||
+                    cvv === ""
+                ) {
+
+                    alert(
+                        "Please fill in all payment fields."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK CARD NUMBER
+                // ==========================================
+
+                const cleanCardNumber =
+                    cardNumber.replace(
+                        /\s/g,
+                        ""
+                    );
+
+
+                if (
+                    cleanCardNumber.length !== 16 ||
+                    isNaN(cleanCardNumber)
+                ) {
+
+                    alert(
+                        "Please enter a valid 16-digit card number."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK EXPIRY DATE
+                // ==========================================
+
+                if (
+                    !/^\d{2}\/\d{2}$/.test(
+                        expiryDate
+                    )
+                ) {
+
+                    alert(
+                        "Please enter expiry date as MM/YY."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK CVV
+                // ==========================================
+
+                if (
+                    cvv.length !== 3 ||
+                    isNaN(cvv)
+                ) {
+
+                    alert(
+                        "Please enter a valid CVV."
+                    );
+
+                    return;
+
+                }
+
+
+                // Re-check date availability immediately before confirming payment.
+                const paidCarId = bookingData.carId || (JSON.parse(localStorage.getItem("carRentCars") || "[]").find(function (car) { return car.name === bookingData.selectedCar; }) || {}).id;
+                const latestCars = JSON.parse(localStorage.getItem("carRentCars") || "[]");
+                const latestCar = latestCars.find(function (car) { return car.id === paidCarId; });
+                const latestBookings = JSON.parse(localStorage.getItem("carRentBookings") || "[]");
+                const dateConflict = latestBookings.some(function (booking) {
+                    const sameCar = booking.carId ? booking.carId === paidCarId : booking.selectedCar === bookingData.selectedCar;
+                    return booking.reference !== bookingData.reference && sameCar && booking.paymentStatus === "Paid" &&
+                        bookingData.pickupDate < booking.returnDate && bookingData.returnDate > booking.pickupDate;
+                });
+                if (!latestCar || latestCar.available === false || dateConflict) {
+                    alert("Payment was not confirmed because this car or those dates are no longer available. Please choose another date range.");
+                    window.location.href = "car-details.html?car=" + encodeURIComponent(paidCarId || "");
+                    return;
+                }
+
+                // ==========================================
+                // PAYMENT SUCCESS
+                // ==========================================
+
+                bookingData.paymentStatus =
+                    "Paid";
+
+
+                // ==========================================
+                // UPDATE CURRENT BOOKING
+                // ==========================================
+
+                localStorage.setItem(
+                    "carRentBooking",
+                    JSON.stringify(
+                        bookingData
+                    )
+                );
+
+
+                // ==========================================
+                // UPDATE BOOKING HISTORY
+                // ==========================================
+
+                const allBookings =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "carRentBookings"
+                        )
+                    ) || [];
+
+
+                const bookingIndex =
+                    allBookings.findIndex(
+                        function (booking) {
+
+                            return (
+                                booking.reference ===
+                                bookingData.reference
+                            );
+
+                        }
+                    );
+
+
+                if (bookingIndex !== -1) {
+
+                    allBookings[
+                        bookingIndex
+                    ] = bookingData;
+
+
+                    localStorage.setItem(
+                        "carRentBookings",
+                        JSON.stringify(
+                            allBookings
+                        )
+                    );
+
+                }
+
+
+                // ==========================================
+                // GO TO CONFIRMATION
+                // ==========================================
+
+                window.location.href =
+                    "confirmation.html";
+
+            }
+        );
+
+    </script>
+
+
+
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

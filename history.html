@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Bookings | CarRent</title><link rel="stylesheet" href="css/style.css">
+</head>
+<body class="history-page">
+<header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation"><a href="index.html">Home</a><a href="cars.html">Cars</a><a class="active" href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav>
+  <div class="nav-actions"><button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+  <div class="account-menu" data-account-menu hidden><div class="account-menu-heading">Your CarRent account</div><a href="cars.html">Browse cars</a><a href="history.html">My bookings</a><a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a><button type="button" data-menu-logout hidden>Logout</button></div></div>
+</header>
+<main class="history-main">
+  <section class="history-hero"><div class="history-hero-copy"><span class="section-label">YOUR JOURNEYS</span><h1>My rental <span>history.</span></h1><p>Keep track of your reservations, dates, and payment details in one place.</p></div><div class="history-hero-mark" aria-hidden="true">↗</div></section>
+  <section class="history-content"><div class="history-welcome"><div><p class="history-kicker">YOUR ACCOUNT</p><h2 id="welcomeMessage">Your reservations</h2><p class="history-subtitle">Review your bookings below or find a car for your next trip.</p></div><a href="cars.html" class="history-new-booking">+ Book a car</a></div>
+  <div id="historyContainer" class="history-list" aria-live="polite"></div></section>
+</main>
+<footer class="history-footer"><span>© 2026 CarRent. All rights reserved.</span><a href="cars.html">Find your next ride →</a></footer>
+<script>
+(function(){
+ const read=(key,fallback)=>{try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}};
+ const user=read('carRentCurrentUser',null), container=document.getElementById('historyContainer');
+ if(!user){const next='history.html';localStorage.setItem('carRentAfterLogin',next);window.location.replace('login.html');return;}
+ document.getElementById('welcomeMessage').textContent='Welcome back, '+(user.name||'driver');
+ const bookings=read('carRentBookings',[]).filter(b=>b.userEmail && user.email && b.userEmail.toLowerCase()===user.email.toLowerCase()).reverse();
+ const esc=v=>String(v==null?'—':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmtDate=v=>{if(!v)return '—';const d=new Date(v+'T00:00:00');return isNaN(d)?esc(v):d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});};
+ if(!bookings.length){container.innerHTML='<div class="history-empty"><div class="history-empty-icon">🚗</div><h2>Your next journey starts here</h2><p>You don’t have any reservations yet. Browse the fleet to find a car that fits your plans.</p><a class="history-primary-btn" href="cars.html">Explore cars →</a></div>';return;}
+ bookings.forEach(b=>{
+   const status=String(b.paymentStatus||'Pending'), paid=status.toLowerCase()==='paid';
+   const ref=b.reference||b.bookingReference||'Reference pending';
+   const card=document.createElement('article');card.className='reservation-card';
+   card.innerHTML=`<div class="reservation-top"><div><span class="reservation-label">BOOKING REFERENCE</span><h3>${esc(ref)}</h3></div><span class="reservation-status ${paid?'is-paid':'is-pending'}">${esc(status)}</span></div>
+   <div class="reservation-car"><div class="reservation-car-icon">🚘</div><div><h2>${esc(b.selectedCar||b.carName||'Rental car')}</h2><p>Pickup location: ${esc(b.pickupLocation||'Not specified')}</p></div></div>
+   <div class="reservation-details"><div><span>Pickup date</span><strong>${fmtDate(b.pickupDate)}</strong></div><div><span>Return date</span><strong>${fmtDate(b.returnDate)}</strong></div><div><span>Rental period</span><strong>${esc(b.rentalDays||'—')} day(s)</strong></div><div><span>Daily rate</span><strong>$${esc(b.dailyRate||'—')}/day</strong></div></div>
+   <div class="reservation-bottom"><div><span class="reservation-label">TOTAL RENTAL COST</span><strong class="reservation-total">$${esc(b.totalPrice||'0')}</strong></div><div class="reservation-payment"><span>Payment status</span><strong>${esc(status)}</strong></div></div>`;
+   container.appendChild(card);
+ });
+})();
+</script><script src="js/site-nav.js"></script>
+</body></html>

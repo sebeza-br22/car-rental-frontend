@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Car Details - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="car-details-page-body">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- CAR DETAILS -->
+    <main class="car-details-page">
+
+        <div class="car-details-container">
+
+            <!-- CAR IMAGE -->
+            <div class="car-details-image">
+
+                <img
+                    id="carImage"
+                    src="images/car1.jpg"
+                    alt="Car"
+                >
+
+            </div>
+
+
+            <!-- CAR INFORMATION -->
+            <div class="car-details-info">
+
+                <h1 id="carName">
+                    Toyota Corolla
+                </h1>
+
+                <p class="car-price" id="carPrice">
+                    $40/day
+                </p>
+                <p id="carAvailability" style="font-weight:bold;"></p>
+
+                <p class="car-description" id="carDescription">
+                    Reliable, comfortable and fuel-efficient.
+                    The Toyota Corolla is a great choice for
+                    city driving and long journeys.
+                </p>
+
+
+                <!-- CAR FEATURES -->
+                <div class="car-features">
+
+                    <div>
+                        <strong>Transmission</strong>
+                        <span id="carTransmission">Automatic</span>
+                    </div>
+
+                    <div>
+                        <strong>Seats</strong>
+                        <span id="carSeats">5 Seats</span>
+                    </div>
+
+                    <div>
+                        <strong>Fuel</strong>
+                        <span id="carFuel">Petrol</span>
+                    </div>
+
+                    <div>
+                        <strong>Category</strong>
+                        <span id="carCategory">Economy</span>
+                    </div>
+
+                </div>
+
+
+                <!-- DATE AVAILABILITY CALENDAR -->
+                <section id="availabilityCalendar" style="margin:22px 0;padding:16px;border:1px solid #ddd;border-radius:12px;max-width:520px;">
+                    <h2 style="margin-top:0;">Check date availability</h2>
+                    <p style="margin-bottom:12px;">Choose a pickup date, then a return date. Grey dates are already booked.</p>
+                    <div id="calendarControls" style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+                        <button type="button" id="calendarPrev" aria-label="Previous month">‹</button>
+                        <strong id="calendarMonth"></strong>
+                        <button type="button" id="calendarNext" aria-label="Next month">›</button>
+                    </div>
+                    <div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;"></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;font-size:13px;">
+                        <span>□ Available</span><span style="color:#999;">■ Booked</span><span style="color:#1769d2;">■ Selected</span>
+                    </div>
+                    <p id="selectedDateSummary" style="font-weight:600;margin-bottom:0;">Pickup: not selected · Return: not selected</p>
+                    <p id="calendarMessage" role="status" style="margin-top:8px;"></p>
+                </section>
+
+                <!-- RENT BUTTON -->
+                <button class="rent-btn" id="rentButton">
+                    Rent Now
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+
+
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

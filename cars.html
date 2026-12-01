@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Cars - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="cars-list-page">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- PAGE HEADER -->
+    <section class="cars-hero">
+        <div class="cars-hero-content">
+            <span class="cars-eyebrow">FIND YOUR PERFECT RIDE</span>
+            <h1>Choose a car for<br><span>your next journey.</span></h1>
+            <p>Explore reliable, comfortable cars and find the right ride for your plans.</p>
+        </div>
+    </section>
+
+    <main class="cars-main">
+        <section id="searchSummary" class="trip-summary">
+            <div class="trip-summary-icon">⌖</div>
+            <div class="trip-summary-copy">
+                <strong>Available cars for your trip</strong>
+                <p id="tripDetails">Choose your pickup and return dates on the home page to check availability.</p>
+            </div>
+        </section>
+
+    <!-- FILTERS -->
+    <section class="car-filters">
+        <div class="filter-heading">
+            <div>
+                <span class="cars-eyebrow">OUR FLEET</span>
+                <h2>Available vehicles</h2>
+                <p>Compare your options and select a car to see more details.</p>
+            </div>
+            <span class="filter-tag">Comfort · Choice · Confidence</span>
+        </div>
+        <div class="filter-controls">
+
+        <input
+            type="text"
+            id="carSearch"
+            placeholder="Search for a car..."
+        >
+
+        <select id="carType">
+
+            <option value="all">
+                All Cars
+            </option>
+
+            <option value="economy">
+                Economy
+            </option>
+
+            <option value="luxury">
+                Luxury
+            </option>
+
+            <option value="suv">
+                SUV
+            </option>
+
+        </select>
+        </div>
+    </section>
+
+
+    <!-- CARS -->
+    <section class="cars-page">
+
+        <!-- NO RESULTS MESSAGE -->
+        <p
+            id="noResults"
+            style="display: none; text-align: center; color: #666; font-size: 18px; margin: 30px 0;"
+        >
+            Sorry, this car is not available.
+        </p>
+
+
+        <div class="car-container" aria-live="polite"></div>
+
+    </section>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+    
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

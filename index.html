@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CarRent - simple, affordable and reliable car rentals.">
+    <title>CarRent - Car Rental</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="eyebrow">YOUR JOURNEY STARTS HERE</span>
+                <h1>Rent a car.<br><span>Drive your journey.</span></h1>
+                <p>Find the perfect car for your next trip. Simple, affordable and reliable.</p>
+
+                <form class="search-box" id="searchForm">
+                    <div class="input-group">
+                        <label for="location">Pickup Location</label>
+                        <input id="location" type="text" placeholder="Enter location" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="pickupDate">Pickup Date</label>
+                        <input id="pickupDate" type="date" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="returnDate">Return Date</label>
+                        <input id="returnDate" type="date" required>
+                    </div>
+
+                    <button class="search-btn" type="submit">Search Cars <span>→</span></button>
+                </form>
+            </div>
+        </section>
+
+        <section class="featured" id="cars">
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">OUR FLEET</span>
+                    <h2>Featured Cars</h2>
+                </div>
+                <a class="view-all" href="cars.html">View all cars →</a>
+            </div>
+
+            <p class="section-description">Choose from our selection of reliable and comfortable cars.</p>
+
+            <div class="car-container">
+                <article class="car-card">
+                    <div class="car-image-wrap">
+                        <img src="images/car1.jpg" alt="Toyota Corolla" loading="lazy">
+                        <span class="car-badge">Popular</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-title-row">
+                            <h3>Toyota Corolla</h3>
+                            <span class="rating">★ 4.8</span>
+                        </div>
+                        <p class="specs">Automatic <span>•</span> 5 Seats <span>•</span> Petrol</p>
+                        <div class="car-bottom">
+                            <div><strong>$40</strong><small>/day</small></div>
+                            <button class="details-btn" type="button">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-image-wrap">
+                        <img src="images/car2.jpg" alt="BMW 3 Series" loading="lazy">
+                        <span class="car-badge">Premium</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-title-row">
+                            <h3>BMW 3 Series</h3>
+                            <span class="rating">★ 4.9</span>
+                        </div>
+                        <p class="specs">Automatic <span>•</span> 5 Seats <span>•</span> Petrol</p>
+                        <div class="car-bottom">
+                            <div><strong>$60</strong><small>/day</small></div>
+                            <button class="details-btn" type="button">View Details</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="car-card">
+                    <div class="car-image-wrap">
+                        <img src="images/car3.jpg" alt="Mercedes C-Class" loading="lazy">
+                        <span class="car-badge">Luxury</span>
+                    </div>
+                    <div class="car-info">
+                        <div class="car-title-row">
+                            <h3>Mercedes C-Class</h3>
+                            <span class="rating">★ 4.9</span>
+                        </div>
+                        <p class="specs">Automatic <span>•</span> 5 Seats <span>•</span> Petrol</p>
+                        <div class="car-bottom">
+                            <div><strong>$75</strong><small>/day</small></div>
+                            <button class="details-btn" type="button">View Details</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="why-us" id="about">
+            <div>
+                <span class="section-label">WHY CARRENT</span>
+                <h2>Everything you need for a better ride.</h2>
+            </div>
+            <div class="benefits">
+                <div class="benefit"><span class="benefit-icon">✓</span><div><h3>Easy Booking</h3><p>Book your car in just a few simple steps.</p></div></div>
+                <div class="benefit"><span class="benefit-icon">$</span><div><h3>Fair Prices</h3><p>Transparent daily rates with no surprises.</p></div></div>
+                <div class="benefit"><span class="benefit-icon">24</span><div><h3>Reliable Support</h3><p>We're here whenever you need us.</p></div></div>
+            </div>
+        </section>
+    </main>
+
+    <section class="home-closing-cta" aria-labelledby="closingTitle">
+        <div class="home-closing-glow"></div>
+        <div class="home-closing-copy">
+            <span class="section-label">YOUR NEXT ADVENTURE</span>
+            <h2 id="closingTitle">Your next journey<br><span>starts right here.</span></h2>
+            <p>From everyday drives to unforgettable getaways, find a car that fits your plans. Choose your vehicle, select your dates, and get ready to go.</p>
+            <a class="home-closing-button" href="cars.html">Browse our cars <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="home-closing-aside" aria-hidden="true">
+            <div class="closing-route-line"></div>
+            <div class="closing-stat"><span class="closing-stat-icon">↗</span><div><strong>Pick your destination</strong><small>We'll help you get moving.</small></div></div>
+            <div class="closing-stat"><span class="closing-stat-icon">✓</span><div><strong>Choose with confidence</strong><small>Review your car and dates.</small></div></div>
+        </div>
+    </section>
+
+    <footer class="home-footer" id="contact">
+        <div class="home-footer-main">
+            <div class="home-footer-brand">
+                <a class="logo footer-logo" href="index.html">CAR<span>RENT</span></a>
+                <p>Good journeys start with a great ride.<br>Find a car that fits the way you travel.</p>
+            </div>
+            <div class="home-footer-links">
+                <strong>Explore</strong>
+                <a href="index.html">Home</a>
+                <a href="cars.html">Browse cars</a>
+                <a href="about.html">About CarRent</a>
+                <a href="contact.html">Contact us</a>
+            </div>
+            <div class="home-footer-help">
+                <strong>Ready to hit the road?</strong>
+                <p>Choose your dates and explore cars for your next trip.</p>
+                <a href="cars.html">Find your car <span aria-hidden="true">→</span></a>
+            </div>
+        </div>
+        <div class="home-footer-bottom">
+            <span>© 2026 CarRent. All rights reserved.</span>
+            <span>Made for smoother journeys.</span>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    
+
+    <script>
+    (function () {
+        const form = document.getElementById("searchForm");
+        if (!form) return;
+
+        const pickupInput = document.getElementById("pickupDate");
+        const returnInput = document.getElementById("returnDate");
+        const today = new Date();
+        const isoToday = [today.getFullYear(), String(today.getMonth()+1).padStart(2,"0"), String(today.getDate()).padStart(2,"0")].join("-");
+        pickupInput.min = isoToday;
+        returnInput.min = isoToday;
+
+        pickupInput.addEventListener("change", function () {
+            returnInput.min = pickupInput.value || isoToday;
+            if (returnInput.value && returnInput.value <= pickupInput.value) {
+                returnInput.value = "";
+            }
+        });
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+            const location = document.getElementById("location").value.trim();
+            const pickupDate = pickupInput.value;
+            const returnDate = returnInput.value;
+
+            if (!location || !pickupDate || !returnDate) {
+                alert("Please enter a pickup location, pickup date, and return date.");
+                return;
+            }
+            if (pickupDate < isoToday || returnDate <= pickupDate) {
+                alert("Choose a pickup date today or later and a return date after pickup.");
+                return;
+            }
+
+            localStorage.setItem("carRentSearch", JSON.stringify({ location, pickupDate, returnDate }));
+            window.location.href = "cars.html?location=" + encodeURIComponent(location)
+                + "&pickupDate=" + encodeURIComponent(pickupDate)
+                + "&returnDate=" + encodeURIComponent(returnDate);
+        });
+    })();
+    </script>
+
+<script src="js/site-nav.js"></script>
+</body>
+</html>

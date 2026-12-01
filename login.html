@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="login-page-body">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- LOGIN HEADER -->
+    <section class="cars-header">
+
+        <h1>Welcome Back</h1>
+
+        <p>
+            Login to manage your CarRent bookings.
+        </p>
+
+    </section>
+
+
+    <!-- LOGIN PAGE -->
+    <main class="booking-page">
+
+        <div class="booking-container">
+
+            <form id="loginForm">
+
+                <h2>Login</h2>
+
+
+                <!-- EMAIL -->
+                <div class="form-group">
+
+                    <label for="loginEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+                <div class="form-group">
+
+                    <label for="loginPassword">
+                        Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                    >
+
+                </div>
+
+
+                <!-- LOGIN BUTTON -->
+                <button
+                    type="submit"
+                    class="rent-btn"
+                >
+                    Login
+                </button>
+
+
+                <!-- REGISTER LINK -->
+                <p style="text-align: center; margin-top: 20px;">
+
+                    Don't have an account?
+
+                    <a
+                        href="register.html"
+                        style="color: #2563eb; font-weight: bold;"
+                    >
+                        Register here
+                    </a>
+
+                </p>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- LOGIN SCRIPT -->
+    <script>
+
+        // ==========================================
+        // LOGIN FORM
+        // ==========================================
+
+        const loginForm =
+            document.getElementById("loginForm");
+
+
+        loginForm.addEventListener("submit", function (event) {
+
+            event.preventDefault();
+
+
+            // ==========================================
+            // GET LOGIN INFORMATION
+            // ==========================================
+
+            const email =
+                document.getElementById("loginEmail")
+                    .value.trim()
+                    .toLowerCase();
+
+            const password =
+                document.getElementById("loginPassword")
+                    .value;
+
+
+            // ==========================================
+            // VALIDATION
+            // ==========================================
+
+            if (
+                email === "" ||
+                password === ""
+            ) {
+
+                alert("Please enter your email and password.");
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // GET REGISTERED USERS
+            // ==========================================
+
+            const users =
+                JSON.parse(
+                    localStorage.getItem("carRentUsers")
+                ) || [];
+
+
+            // ==========================================
+            // FIND USER
+            // ==========================================
+
+            const user =
+                users.find(function (account) {
+
+                    return (
+                        account.email === email &&
+                        account.password === password
+                    );
+
+                });
+
+
+            // ==========================================
+            // CHECK LOGIN
+            // ==========================================
+
+            if (!user) {
+
+                alert(
+                    "Invalid email or password."
+                );
+
+                return;
+
+            }
+
+
+            // ==========================================
+            // SAVE CURRENT USER
+            // ==========================================
+
+            const loggedInUser = {
+
+                id: user.id,
+
+                name: user.name,
+
+                email: user.email,
+
+                role: user.role
+
+            };
+
+
+            localStorage.setItem(
+                "carRentCurrentUser",
+                JSON.stringify(loggedInUser)
+            );
+
+
+            // ==========================================
+            // SUCCESS
+            // ==========================================
+
+            // Show a custom success message instead of the browser alert.
+            const successStyles = document.createElement("style");
+            successStyles.textContent = `
+                .login-success-overlay {
+                    position: fixed;
+                    inset: 0;
+                    z-index: 9999;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 20px;
+                    background: rgba(15, 23, 42, 0.62);
+                    backdrop-filter: blur(6px);
+                    animation: loginFadeIn 0.2s ease-out;
+                }
+                .login-success-card {
+                    width: 100%;
+                    max-width: 410px;
+                    padding: 34px 30px 28px;
+                    border-radius: 22px;
+                    background: #ffffff;
+                    color: #111827;
+                    text-align: center;
+                    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+                    font-family: inherit;
+                    animation: loginPopIn 0.25s ease-out;
+                }
+                .login-success-icon {
+                    width: 68px;
+                    height: 68px;
+                    margin: 0 auto 18px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border-radius: 50%;
+                    background: #dcfce7;
+                    color: #15803d;
+                    font-size: 34px;
+                    font-weight: 700;
+                }
+                .login-success-card h2 {
+                    margin: 0 0 10px;
+                    color: #111827;
+                    font-size: 25px;
+                }
+                .login-success-card p {
+                    margin: 0 0 24px;
+                    color: #64748b;
+                    font-size: 15px;
+                    line-height: 1.6;
+                }
+                .login-success-card .success-name {
+                    color: #2563eb;
+                    font-weight: 700;
+                }
+                .login-success-continue {
+                    width: 100%;
+                    border: 0;
+                    border-radius: 12px;
+                    padding: 14px 20px;
+                    background: #2563eb;
+                    color: white;
+                    font-size: 15px;
+                    font-weight: 700;
+                    cursor: pointer;
+                    transition: background 0.2s ease, transform 0.2s ease;
+                }
+                .login-success-continue:hover {
+                    background: #1d4ed8;
+                    transform: translateY(-1px);
+                }
+                @keyframes loginFadeIn {
+                    from { opacity: 0; }
+                    to { opacity: 1; }
+                }
+                @keyframes loginPopIn {
+                    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+                    to { opacity: 1; transform: translateY(0) scale(1); }
+                }
+                @media (max-width: 480px) {
+                    .login-success-card { padding: 28px 22px 22px; }
+                    .login-success-card h2 { font-size: 22px; }
+                }
+            `;
+            document.head.appendChild(successStyles);
+
+            const successOverlay = document.createElement("div");
+            successOverlay.className = "login-success-overlay";
+            successOverlay.innerHTML = `
+                <section class="login-success-card" role="dialog" aria-modal="true" aria-labelledby="loginSuccessTitle">
+                    <div class="login-success-icon" aria-hidden="true">✓</div>
+                    <h2 id="loginSuccessTitle">Login successful!</h2>
+                    <p>Welcome back, <span class="success-name"></span>. You are now signed in to CarRent.</p>
+                    <button class="login-success-continue" type="button">Continue to CarRent</button>
+                </section>
+            `;
+            successOverlay.querySelector(".success-name").textContent = user.name;
+            document.body.appendChild(successOverlay);
+
+            successOverlay.querySelector(".login-success-continue").addEventListener("click", function () {
+                const returnTo = localStorage.getItem("carRentReturnTo");
+                if (returnTo) {
+                    localStorage.removeItem("carRentReturnTo");
+                    window.location.href = returnTo;
+                } else {
+                    window.location.href = "index.html";
+                }
+            });
+
+        });
+
+    </script>
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Book a Car - CarRent</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="booking-page-body">
+
+    <!-- NAVBAR -->
+    <header class="navbar site-navbar">
+  <a class="logo" href="index.html">CAR<span>RENT</span></a>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html">Home</a><a href="cars.html">Cars</a><a href="history.html">My Bookings</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="menu-btn" type="button" data-menu-toggle aria-label="Open navigation menu" aria-expanded="false">☰</button>
+    <div class="account-menu" data-account-menu hidden>
+      <div class="account-menu-heading">Your CarRent account</div>
+      <a href="cars.html">Browse cars</a><a href="history.html">My bookings</a>
+      <a href="login.html" data-menu-login>Sign in</a><a href="register.html" data-menu-register>Create an account</a>
+      <button type="button" data-menu-logout hidden>Logout</button>
+    </div>
+  </div>
+</header>
+
+
+    <!-- BOOKING HEADER -->
+    <section class="cars-header">
+
+        <h1>Book Your Car</h1>
+
+        <p>
+            Complete the form below to reserve your car.
+        </p>
+
+    </section>
+
+
+    <!-- BOOKING FORM -->
+    <main class="booking-page">
+
+        <div class="booking-container">
+
+            <form id="bookingForm">
+
+                <!-- CUSTOMER INFORMATION -->
+                <h2>Customer Information</h2>
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="phone"
+                        placeholder="Enter your phone number"
+                    >
+
+                </div>
+
+
+                <!-- RENTAL INFORMATION -->
+                <h2>Rental Information</h2>
+
+                <div class="form-group">
+
+                    <label for="pickupLocation">
+                        Pickup Location
+                    </label>
+
+                    <input
+                        type="text"
+                        id="pickupLocation"
+                        placeholder="Enter pickup location"
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="pickupDate">
+                            Pickup Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="pickupDate"
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="returnDate">
+                            Return Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="returnDate"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <!-- SELECTED CAR -->
+                <div class="form-group">
+
+                    <label for="selectedCar">
+                        Selected Car
+                    </label>
+
+                    <input
+                        type="text"
+                        id="selectedCar"
+                        readonly
+                        placeholder="Selected car will appear here"
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="rent-btn"
+                >
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <p>
+            © 2026 CarRent. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- BOOKING SCRIPT -->
+    <script>
+
+        // Booking is only accessible to a logged-in customer.
+        const bookingPageUser = JSON.parse(localStorage.getItem("carRentCurrentUser") || "null");
+        if (!bookingPageUser) {
+            localStorage.setItem("carRentReturnTo", window.location.pathname.split("/").pop() + window.location.search);
+            alert("Please login or create an account before booking.");
+            window.location.replace("login.html");
+        } else {
+            // Use the account's name and email as the default customer information.
+            const nameField = document.getElementById("fullName");
+            const emailField = document.getElementById("email");
+            if (nameField && !nameField.value) nameField.value = bookingPageUser.name || "";
+            if (emailField && !emailField.value) emailField.value = bookingPageUser.email || "";
+        }
+
+        // ==========================================
+        // GET SELECTED CAR
+        // ==========================================
+
+        const bookingParams =
+            new URLSearchParams(window.location.search);
+
+        const bookingCar =
+            bookingParams.get("car");
+        const queryPickupDate = bookingParams.get("pickupDate") || "";
+        const queryReturnDate = bookingParams.get("returnDate") || "";
+
+
+        // ==========================================
+        // AVAILABLE CARS
+        // ==========================================
+
+        const defaultBookingCars = [
+            { id: "corolla", name: "Toyota Corolla", price: 40 },
+            { id: "bmw", name: "BMW 3 Series", price: 60 },
+            { id: "rav4", name: "Toyota RAV4", price: 55 }
+        ];
+        let bookingCars = JSON.parse(localStorage.getItem("carRentCars") || "null");
+        if (!Array.isArray(bookingCars) || bookingCars.length === 0) bookingCars = defaultBookingCars;
+        const carNames = {};
+        const carPrices = {};
+        bookingCars.forEach(function (car) {
+            carNames[car.id] = car.name;
+            carPrices[car.id] = Number(car.price);
+        });
+
+
+        // ==========================================
+        // SHOW SELECTED CAR
+        // ==========================================
+
+        const selectedCarInput =
+            document.getElementById("selectedCar");
+
+
+        if (
+            bookingCar &&
+            carNames[bookingCar]
+        ) {
+
+            selectedCarInput.value =
+                carNames[bookingCar];
+
+        } else {
+
+            selectedCarInput.value =
+                "No car selected";
+
+        }
+
+
+
+        // Prefill dates selected on the car details calendar.
+        document.getElementById("pickupDate").value = queryPickupDate;
+        document.getElementById("returnDate").value = queryReturnDate;
+        document.getElementById("pickupDate").min = new Date().toLocaleDateString("en-CA");
+        document.getElementById("returnDate").min = queryPickupDate || new Date().toLocaleDateString("en-CA");
+        document.getElementById("pickupDate").addEventListener("change", function () {
+            document.getElementById("returnDate").min = this.value || new Date().toLocaleDateString("en-CA");
+        });
+
+        // ==========================================
+        // BOOKING FORM
+        // ==========================================
+
+        const bookingForm =
+            document.getElementById("bookingForm");
+
+
+        bookingForm.addEventListener(
+            "submit",
+            function (event) {
+
+                // Prevent page refresh
+                event.preventDefault();
+
+
+                // ==========================================
+                // CHECK LOGGED-IN USER
+                // ==========================================
+
+                const currentUser =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "carRentCurrentUser"
+                        )
+                    );
+
+
+                if (!currentUser) {
+
+                    alert(
+                        "Please login before making a booking."
+                    );
+
+                    window.location.href =
+                        "login.html";
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // GET FORM INFORMATION
+                // ==========================================
+
+                const fullName =
+                    document
+                        .getElementById("fullName")
+                        .value
+                        .trim();
+
+
+                const email =
+                    document
+                        .getElementById("email")
+                        .value
+                        .trim();
+
+
+                const phone =
+                    document
+                        .getElementById("phone")
+                        .value
+                        .trim();
+
+
+                const pickupLocation =
+                    document
+                        .getElementById("pickupLocation")
+                        .value
+                        .trim();
+
+
+                const pickupDate =
+                    document
+                        .getElementById("pickupDate")
+                        .value;
+
+
+                const returnDate =
+                    document
+                        .getElementById("returnDate")
+                        .value;
+
+
+                const selectedCar =
+                    document
+                        .getElementById("selectedCar")
+                        .value;
+
+                // Re-check availability at submission time.
+                const bookingCarId =
+                    new URLSearchParams(window.location.search).get("car");
+
+                const savedCars =
+                    JSON.parse(localStorage.getItem("carRentCars") || "[]");
+
+                const latestCar =
+                    savedCars.find(function(car) {
+                        return car.id === bookingCarId;
+                    });
+
+                if (!latestCar || latestCar.available === false) {
+                    alert("Sorry, this car is currently unavailable. Please choose another car.");
+                    window.location.href = "cars.html";
+                    return;
+                }
+
+
+
+                // ==========================================
+                // VALIDATION
+                // ==========================================
+
+                if (
+                    fullName === "" ||
+                    email === "" ||
+                    phone === "" ||
+                    pickupLocation === "" ||
+                    pickupDate === "" ||
+                    returnDate === ""
+                ) {
+
+                    alert(
+                        "Please fill in all the required fields."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK EMAIL
+                // ==========================================
+
+                const emailPattern =
+                    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+
+                if (
+                    !emailPattern.test(email)
+                ) {
+
+                    alert(
+                        "Please enter a valid email address."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK PHONE
+                // ==========================================
+
+                if (
+                    phone.length < 7
+                ) {
+
+                    alert(
+                        "Please enter a valid phone number."
+                    );
+
+                    return;
+
+                }
+
+
+                // ==========================================
+                // CHECK DATES
+                // ==========================================
+
+                if (
+                    returnDate <= pickupDate
+                ) {
+
+                    alert(
+                        "Return date must be after pickup date."
+                    );
+
+                    return;
+
+                }
+
+
+                if (pickupDate < new Date().toLocaleDateString("en-CA")) {
+                    alert("Pickup date cannot be in the past.");
+                    return;
+                }
+                if (returnDate <= pickupDate) {
+                    alert("Return date must be after pickup date.");
+                    return;
+                }
+                // Check against paid bookings immediately before saving.
+                const allExistingBookings = JSON.parse(localStorage.getItem("carRentBookings") || "[]");
+                const conflicts = allExistingBookings.some(function (booking) {
+                    const sameCar = booking.carId ? booking.carId === bookingCarId : booking.selectedCar === (latestCar && latestCar.name);
+                    return sameCar && booking.paymentStatus === "Paid" &&
+                        pickupDate < booking.returnDate && returnDate > booking.pickupDate;
+                });
+                if (conflicts) {
+                    alert("Those dates are no longer available. Please return to the car details page and choose other dates.");
+                    window.location.href = "car-details.html?car=" + encodeURIComponent(bookingCarId);
+                    return;
+                }
+
+                // ==========================================
+                // CALCULATE RENTAL PRICE
+                // ==========================================
+
+                const dailyRate =
+                    carPrices[bookingCar] || 0;
+
+
+                const startDate =
+                    new Date(
+                        pickupDate + "T00:00:00"
+                    );
+
+
+                const endDate =
+                    new Date(
+                        returnDate + "T00:00:00"
+                    );
+
+
+                const rentalDays =
+                    Math.max(
+                        1,
+                        Math.ceil(
+                            (
+                                endDate -
+                                startDate
+                            ) / 86400000
+                        )
+                    );
+
+
+                const totalPrice =
+                    dailyRate * rentalDays;
+
+
+                // ==========================================
+                // CREATE BOOKING
+                // ==========================================
+
+                const bookingData = {
+
+                    reference:
+                        "CR-" +
+                        Math.floor(
+                            100000 +
+                            Math.random() * 900000
+                        ),
+
+                    fullName:
+                        fullName,
+
+                    email:
+                        email,
+
+                    phone:
+                        phone,
+
+                    pickupLocation:
+                        pickupLocation,
+
+                    pickupDate:
+                        pickupDate,
+
+                    returnDate:
+                        returnDate,
+
+                    selectedCar:
+                        selectedCar,
+                    carId: bookingCarId,
+
+                    dailyRate:
+                        dailyRate,
+
+                    rentalDays:
+                        rentalDays,
+
+                    totalPrice:
+                        totalPrice,
+
+                    userEmail:
+                        currentUser.email,
+
+                    userName:
+                        currentUser.name,
+
+                    paymentStatus:
+                        "Pending"
+
+                };
+
+
+                // ==========================================
+                // SAVE CURRENT BOOKING
+                // ==========================================
+
+                localStorage.setItem(
+                    "carRentBooking",
+                    JSON.stringify(
+                        bookingData
+                    )
+                );
+
+
+                // ==========================================
+                // SAVE BOOKING TO HISTORY
+                // ==========================================
+
+                const allBookings =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "carRentBookings"
+                        )
+                    ) || [];
+
+
+                // Add booking to history
+                allBookings.push(
+                    bookingData
+                );
+
+
+                // Save all bookings
+                localStorage.setItem(
+                    "carRentBookings",
+                    JSON.stringify(
+                        allBookings
+                    )
+                );
+
+
+                // ==========================================
+                // GO TO PAYMENT PAGE
+                // ==========================================
+
+                window.location.href =
+                    "payment.html";
+
+            }
+        );
+
+    </script>
+
+
+    
+
+<script src="js/site-nav.js"></script>
+</body>
+
+</html>

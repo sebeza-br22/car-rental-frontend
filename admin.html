@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+
+
+<head>
+
+
+
+    <meta charset="UTF-8">
+
+
+
+    <meta
+
+        name="viewport"
+
+        content="width=device-width, initial-scale=1.0"
+
+    >
+
+
+
+    <title>Admin Dashboard - CarRent</title>
+
+
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+
+</head>
+
+
+
+
+
+<body>
+
+
+
+<header class="admin-navbar">
+
+
+
+    <div class="admin-logo">
+
+        CARRENT
+
+        <span>ADMIN</span>
+
+    </div>
+
+
+
+
+
+    <div class="admin-nav-right">
+
+
+
+        <span id="adminName">
+
+            Administrator
+
+        </span>
+
+
+
+        <button id="adminLogout">
+
+            Logout
+
+        </button>
+
+
+
+    </div>
+
+
+
+</header>
+
+
+
+
+
+<main class="admin-page">
+
+
+
+    <div class="admin-container">
+
+
+
+
+
+        <!-- =====================================
+
+             DASHBOARD HEADER
+
+        ====================================== -->
+
+
+
+        <div class="admin-heading">
+
+
+
+            <div>
+
+
+
+                <h1>
+
+                    Admin Dashboard
+
+                </h1>
+
+
+
+                <p>
+
+                    Manage customers, bookings and your
+
+                    CarRent business.
+
+                </p>
+
+
+
+            </div>
+
+
+
+        </div>
+
+
+
+
+
+        <!-- =====================================
+
+             STATISTICS
+
+        ====================================== -->
+
+
+
+        <section class="admin-stats">
+
+
+
+
+
+            <div class="admin-stat-card">
+
+
+
+                <div class="admin-stat-icon">
+
+                    📋
+
+                </div>
+
+
+
+                <div>
+
+
+
+                    <span>
+
+                        Total Bookings
+
+                    </span>
+
+
+
+                    <strong id="totalBookings">
+
+                        0
+
+                    </strong>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+            <div class="admin-stat-card">
+
+
+
+                <div class="admin-stat-icon">
+
+                    👥
+
+                </div>
+
+
+
+                <div>
+
+
+
+                    <span>
+
+                        Customers
+
+                    </span>
+
+
+
+                    <strong id="totalCustomers">
+
+                        0
+
+                    </strong>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+            <div class="admin-stat-card">
+
+
+
+                <div class="admin-stat-icon">
+
+                    💰
+
+                </div>
+
+
+
+                <div>
+
+
+
+                    <span>
+
+                        Total Revenue
+
+                    </span>
+
+
+
+                    <strong id="totalRevenue">
+
+                        $0
+
+                    </strong>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+            <div class="admin-stat-card">
+
+
+
+                <div class="admin-stat-icon">
+
+                    ✅
+
+                </div>
+
+
+
+                <div>
+
+
+
+                    <span>
+
+                        Paid Bookings
+
+                    </span>
+
+
+
+                    <strong id="paidBookings">
+
+                        0
+
+                    </strong>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+
+
+
+
+        <!-- =====================================
+
+             CUSTOMER MANAGEMENT
+
+        ====================================== -->
+
+
+
+        <section class="admin-section">
+
+
+
+            <div class="admin-section-header">
+
+
+
+                <div>
+
+
+
+                    <h2>
+
+                        Customer Management
+
+                    </h2>
+
+
+
+                    <p>
+
+                        View all registered CarRent customers.
+
+                    </p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+            <div class="admin-table-wrapper">
+
+
+
+                <table class="admin-table">
+
+
+
+                    <thead>
+
+
+
+                        <tr>
+
+
+
+                            <th>
+
+                                Customer
+
+                            </th>
+
+
+
+                            <th>
+
+                                Email
+
+                            </th>
+
+
+
+                            <th>
+
+                                Customer ID
+
+                            </th>
+
+
+
+                            <th>
+
+                                Bookings
+
+                            </th>
+
+
+
+                            <th>
+
+                                Role
+
+                            </th>
+
+
+
+                        </tr>
+
+
+
+                    </thead>
+
+
+
+
+
+                    <tbody id="customersTable">
+
+
+
+                    </tbody>
+
+
+
+                </table>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+<!-- =====================================
+
+     CAR MANAGEMENT
+
+====================================== -->
+
+
+
+<section class="admin-section admin-cars-section">
+
+
+
+    <div class="admin-section-header">
+
+
+
+        <div>
+
+
+
+            <h2>
+
+                Car Management
+
+            </h2>
+
+
+
+            <p>
+
+                View the vehicles available for rental.
+
+            </p>
+            <button type="button" onclick="addCar()" style="margin-top:12px; cursor:pointer; border:0; border-radius:6px; padding:10px 16px; background:#1769aa; color:#fff; font:inherit;">+ Add New Car</button>
+
+        </div>
+
+
+
+    </div>
+
+
+
+
+
+    <div class="admin-cars-grid" id="adminCarsGrid">
+
+
+
+    </div>
+
+
+
+</section>
+
+
+
+        <!-- =====================================
+
+             BOOKING MANAGEMENT
+
+        ====================================== -->
+
+
+
+        <section class="admin-section admin-bookings-section">
+
+
+
+            <div class="admin-section-header">
+
+
+
+                <div>
+
+
+
+                    <h2>
+
+                        Booking Management
+
+                    </h2>
+
+
+
+                    <p>
+
+                        Search, filter and manage customer reservations.
+
+                    </p>
+
+
+
+                </div>
+
+
+
+            </div>
+
+
+
+
+
+            <!-- Search and filter -->
+
+
+
+            <div class="booking-controls">
+
+
+
+                <input
+
+                    type="text"
+
+                    id="bookingSearch"
+
+                    placeholder="Search by customer, car or reference..."
+
+                >
+
+
+
+
+
+                <select id="statusFilter">
+
+
+
+                    <option value="all">
+
+                        All Statuses
+
+                    </option>
+
+
+
+                    <option value="Paid">
+
+                        Paid
+
+                    </option>
+
+
+
+                    <option value="Pending">
+
+                        Pending
+
+                    </option>
+
+
+
+                </select>
+
+
+
+            </div>
+
+
+
+
+
+            <div class="admin-table-wrapper">
+
+
+
+                <table class="admin-table">
+
+
+
+                    <thead>
+
+
+
+                        <tr>
+
+
+
+                            <th>
+
+                                Reference
+
+                            </th>
+
+
+
+                            <th>
+
+                                Customer
+
+                            </th>
+
+
+
+                            <th>
+
+                                Car
+
+                            </th>
+
+
+
+                            <th>
+
+                                Pickup
+
+                            </th>
+
+
+
+                            <th>
+
+                                Return
+
+                            </th>
+
+
+
+                            <th>
+
+                                Total
+
+                            </th>
+
+
+
+                            <th>
+
+                                Status
+
+                            </th>
+
+
+
+                            <th>
+
+                                Action
+
+                            </th>
+
+
+
+                        </tr>
+
+
+
+                    </thead>
+
+
+
+
+
+                    <tbody id="bookingsTable">
+
+
+
+                    </tbody>
+
+
+
+                </table>
+
+
+
+            </div>
+
+
+
+        </section>
+
+
+
+
+
+    </div>
+
+
+
+</main>
+
+
+
+
+
+<footer>
+
+
+
+    <p>
+
+        © 2026 CarRent. Admin Dashboard.
+
+    </p>
+
+
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+
+
+
+/* =========================================
+
+   ADMIN AUTHENTICATION
+
+========================================= */
+
+
+
+const currentUser =
+
+    JSON.parse(
+
+        localStorage.getItem("carRentCurrentUser")
+
+    );
+
+
+
+
+
+if (!currentUser || currentUser.role !== "admin") {
+    // Hide admin content immediately while redirecting unauthorised visitors.
+    document.body.style.display = "none";
+    alert("Admin access required.");
+    window.location.replace("admin-login.html");
+}
+
+
+
+
+
+/* =========================================
+
+   ADMIN NAME
+
+========================================= */
+
+
+
+document.getElementById("adminName")
+    .textContent = (currentUser && currentUser.name) ? currentUser.name : "Administrator";
+
+
+
+
+
+/* =========================================
+
+   GET DATA
+
+========================================= */
+
+
+
+let users =
+
+    JSON.parse(
+
+        localStorage.getItem("carRentUsers")
+
+    ) || [];
+
+
+
+
+
+let bookings =
+
+    JSON.parse(
+
+        localStorage.getItem("carRentBookings")
+
+    ) || [];
+
+
+
+
+
+/* =========================================
+
+   UPDATE DASHBOARD STATISTICS
+
+========================================= */
+
+
+
+function updateStatistics() {
+
+
+
+
+
+    document.getElementById("totalBookings")
+
+        .textContent =
+
+        bookings.length;
+
+
+
+
+
+    const customers =
+
+        users.filter(function(user) {
+
+
+
+            return user.role !== "admin";
+
+
+
+        });
+
+
+
+
+
+    document.getElementById("totalCustomers")
+
+        .textContent =
+
+        customers.length;
+
+
+
+
+
+    const paid =
+
+        bookings.filter(function(booking) {
+
+
+
+            return booking.paymentStatus === "Paid";
+
+
+
+        });
+
+
+
+
+
+    document.getElementById("paidBookings")
+
+        .textContent =
+
+        paid.length;
+
+
+
+
+
+    const revenue =
+
+        paid.reduce(function(total, booking) {
+
+
+
+            return total +
+
+                Number(booking.totalPrice || 0);
+
+
+
+        }, 0);
+
+
+
+
+
+    document.getElementById("totalRevenue")
+
+        .textContent =
+
+        "$" + revenue;
+
+
+
+}
+
+
+
+
+
+/* =========================================
+
+   CUSTOMER TABLE
+
+========================================= */
+
+
+
+function displayCustomers() {
+
+
+
+
+
+    const table =
+
+        document.getElementById("customersTable");
+
+
+
+
+
+    table.innerHTML = "";
+
+
+
+
+
+    const customers =
+
+        users.filter(function(user) {
+
+
+
+            return user.role !== "admin";
+
+
+
+        });
+
+
+
+
+
+    if (customers.length === 0) {
+
+
+
+        table.innerHTML = `
+
+
+
+            <tr>
+
+
+
+                <td
+
+                    colspan="5"
+
+                    class="no-bookings"
+
+                >
+
+
+
+                    No customers registered yet.
+
+
+
+                </td>
+
+
+
+            </tr>
+
+
+
+        `;
+
+
+
+        return;
+
+
+
+    }
+
+
+
+
+
+    customers.forEach(function(user) {
+
+
+
+
+
+        const customerBookings =
+
+            bookings.filter(function(booking) {
+
+
+
+                return (
+
+                    booking.userEmail &&
+
+                    booking.userEmail.toLowerCase() ===
+
+                    user.email.toLowerCase()
+
+                );
+
+
+
+            });
+
+
+
+
+
+        const row =
+
+            document.createElement("tr");
+
+
+
+
+
+        row.innerHTML = `
+
+
+
+            <td>
+
+
+
+                <div class="admin-customer">
+
+
+
+                    <strong>
+
+                        ${user.name}
+
+                    </strong>
+
+
+
+                </div>
+
+
+
+            </td>
+
+
+
+
+
+            <td>
+
+                ${user.email}
+
+            </td>
+
+
+
+
+
+            <td>
+
+                ${user.id}
+
+            </td>
+
+
+
+
+
+            <td>
+
+
+
+                <span class="booking-count">
+
+                    ${customerBookings.length}
+
+                </span>
+
+
+
+            </td>
+
+
+
+
+
+            <td>
+
+
+
+                <span class="customer-role">
+
+                    Customer
+
+                </span>
+
+
+
+            </td>
+
+
+
+        `;
+
+
+
+
+
+        table.appendChild(row);
+
+
+
+    });
+
+
+
+}
+
+
+
+
+
+/* =========================================
+
+   BOOKING TABLE
+
+========================================= */
+
+
+
+function displayBookings() {
+
+
+
+
+
+    const table =
+
+        document.getElementById("bookingsTable");
+
+
+
+
+
+    table.innerHTML = "";
+
+
+
+
+
+    const search =
+
+        document.getElementById("bookingSearch")
+
+        .value
+
+        .trim()
+
+        .toLowerCase();
+
+
+
+
+
+    const status =
+
+        document.getElementById("statusFilter")
+
+        .value;
+
+
+
+
+
+    const filteredBookings =
+
+        bookings.filter(function(booking) {
+
+
+
+
+
+            const customer =
+
+                (
+
+                    booking.fullName ||
+
+                    ""
+
+                ).toLowerCase();
+
+
+
+
+
+            const email =
+
+                (
+
+                    booking.email ||
+
+                    ""
+
+                ).toLowerCase();
+
+
+
+
+
+            const car =
+
+                (
+
+                    booking.selectedCar ||
+
+                    ""
+
+                ).toLowerCase();
+
+
+
+
+
+            const reference =
+
+                (
+
+                    booking.reference ||
+
+                    ""
+
+                ).toLowerCase();
+
+
+
+
+
+            const matchesSearch =
+
+                customer.includes(search) ||
+
+                email.includes(search) ||
+
+                car.includes(search) ||
+
+                reference.includes(search);
+
+
+
+
+
+            const bookingStatus =
+
+                booking.paymentStatus ||
+
+                "Pending";
+
+
+
+
+
+            const matchesStatus =
+
+                status === "all" ||
+
+                bookingStatus === status;
+
+
+
+
+
+            return (
+
+                matchesSearch &&
+
+                matchesStatus
+
+            );
+
+
+
+        });
+
+
+
+
+
+    if (filteredBookings.length === 0) {
+
+
+
+        table.innerHTML = `
+
+
+
+            <tr>
+
+
+
+                <td
+
+                    colspan="8"
+
+                    class="no-bookings"
+
+                >
+
+
+
+                    No matching bookings found.
+
+
+
+                </td>
+
+
+
+            </tr>
+
+
+
+        `;
+
+
+
+        return;
+
+
+
+    }
+
+
+
+
+
+    filteredBookings
+
+        .slice()
+
+        .reverse()
+
+        .forEach(function(booking) {
+
+
+
+
+
+            const row =
+
+                document.createElement("tr");
+
+
+
+
+
+            const paymentStatus =
+
+                booking.paymentStatus ||
+
+                "Pending";
+
+
+
+
+
+            const statusClass =
+
+                paymentStatus === "Paid"
+
+                    ? "admin-status-paid"
+
+                    : "admin-status-pending";
+
+
+
+
+
+            row.innerHTML = `
+
+
+
+                <td>
+
+
+
+                    <strong>
+
+                        ${booking.reference}
+
+                    </strong>
+
+
+
+                </td>
+
+
+
+
+
+                <td>
+
+
+
+                    <div class="admin-customer">
+
+
+
+                        <strong>
+
+                            ${booking.fullName}
+
+                        </strong>
+
+
+
+                        <small>
+
+                            ${booking.email}
+
+                        </small>
+
+
+
+                    </div>
+
+
+
+                </td>
+
+
+
+
+
+                <td>
+
+                    ${booking.selectedCar}
+
+                </td>
+
+
+
+
+
+                <td>
+
+                    ${booking.pickupDate}
+
+                </td>
+
+
+
+
+
+                <td>
+
+                    ${booking.returnDate}
+
+                </td>
+
+
+
+
+
+                <td>
+
+
+
+                    <strong>
+
+                        $${booking.totalPrice}
+
+                    </strong>
+
+
+
+                </td>
+
+
+
+
+
+                <td>
+
+
+
+                    <span class="${statusClass}">
+
+                        ${paymentStatus}
+
+                    </span>
+
+
+
+                </td>
+
+
+
+
+
+                <td>
+
+
+
+                    <button
+
+                        class="delete-booking-btn"
+
+                        onclick="deleteBooking('${booking.reference}')"
+
+                    >
+
+                        Delete
+
+                    </button>
+
+
+
+                </td>
+
+
+
+            `;
+
+
+
+
+
+            table.appendChild(row);
+
+
+
+        });
+
+
+
+}
+
+
+
+
+
+/* =========================================
+
+   DELETE BOOKING
+
+========================================= */
+
+
+
+function deleteBooking(reference) {
+
+
+
+
+
+    const booking =
+
+        bookings.find(function(item) {
+
+
+
+            return item.reference === reference;
+
+
+
+        });
+
+
+
+
+
+    if (!booking) {
+
+        return;
+
+    }
+
+
+
+
+
+    const confirmed =
+
+        confirm(
+
+            "Are you sure you want to delete booking " +
+
+            reference +
+
+            "?"
+
+        );
+
+
+
+
+
+    if (!confirmed) {
+
+        return;
+
+    }
+
+
+
+
+
+    bookings =
+
+        bookings.filter(function(item) {
+
+
+
+            return item.reference !== reference;
+
+
+
+        });
+
+
+
+
+
+    localStorage.setItem(
+
+        "carRentBookings",
+
+        JSON.stringify(bookings)
+
+    );
+
+
+
+
+
+    /*
+
+       If the deleted booking is currently
+
+       stored as the active booking, remove it.
+
+    */
+
+
+
+    const activeBooking =
+
+        JSON.parse(
+
+            localStorage.getItem("carRentBooking")
+
+        );
+
+
+
+
+
+    if (
+
+        activeBooking &&
+
+        activeBooking.reference === reference
+
+    ) {
+
+
+
+        localStorage.removeItem(
+
+            "carRentBooking"
+
+        );
+
+
+
+    }
+
+
+
+
+
+    updateStatistics();
+
+
+
+    displayCustomers();
+
+
+
+    displayBookings();
+
+
+
+}
+
+
+
+
+
+/* =========================================
+
+   SEARCH
+
+========================================= */
+
+
+
+document.getElementById("bookingSearch")
+
+    .addEventListener(
+
+        "input",
+
+        displayBookings
+
+    );
+
+
+
+
+
+/* =========================================
+
+   FILTER
+
+========================================= */
+
+
+
+document.getElementById("statusFilter")
+
+    .addEventListener(
+
+        "change",
+
+        displayBookings
+
+    );
+
+
+
+
+
+/* =========================================
+
+   LOGOUT
+
+========================================= */
+
+
+
+document.getElementById("adminLogout")
+
+    .addEventListener(
+
+        "click",
+
+        function() {
+
+
+
+            localStorage.removeItem(
+
+                "carRentCurrentUser"
+
+            );
+
+
+
+            window.location.href =
+
+                "admin-login.html";
+
+
+
+        }
+
+    );
+
+
+
+
+
+/* =========================================
+   CAR MANAGEMENT
+========================================= */
+
+const defaultAdminCars = [
+    { id: "corolla", name: "Toyota Corolla", image: "images/car1.jpg", category: "Economy", price: 40, transmission: "Automatic", seats: "5 Seats", fuel: "Petrol", description: "Reliable, comfortable and fuel-efficient. The Toyota Corolla is a great choice for city driving and long journeys.", available: true },
+    { id: "bmw", name: "BMW 3 Series", image: "images/car2.jpg", category: "Luxury", price: 60, transmission: "Automatic", seats: "5 Seats", fuel: "Petrol", description: "A stylish and comfortable car with excellent performance. The BMW 3 Series is perfect for both city driving and longer journeys.", available: true },
+    { id: "rav4", name: "Toyota RAV4", image: "images/car3.jpg", category: "SUV", price: 55, transmission: "Automatic", seats: "5 Seats", fuel: "Petrol", description: "A spacious and reliable SUV that provides comfort and versatility for city driving and family trips.", available: true }
+];
+
+let adminCars = JSON.parse(localStorage.getItem("carRentCars") || "null");
+if (!Array.isArray(adminCars)) {
+    adminCars = defaultAdminCars;
+    localStorage.setItem("carRentCars", JSON.stringify(adminCars));
+}
+
+function displayAdminCars() {
+ const carsGrid = document.getElementById("adminCarsGrid");
+ carsGrid.innerHTML = "";
+
+ adminCars.forEach(function(car) {
+  // Cars created before availability management default to available.
+  const isAvailable = car.available !== false;
+  const carCard = document.createElement("div");
+  carCard.className = "admin-car-card";
+  carCard.innerHTML = `
+   <div class="admin-car-image">
+    <img src="${car.image}" alt="${car.name}">
+    <span style="display:inline-block;margin:10px;padding:6px 10px;border-radius:5px;background:${isAvailable ? '#16803c' : '#b42318'};color:#fff;font-weight:bold;">
+     ${isAvailable ? 'Available' : 'Unavailable'}
+    </span>
+   </div>
+   <div class="admin-car-content">
+    <div class="admin-car-title">
+     <div><h3>${car.name}</h3><span class="admin-car-category">${car.category}</span></div>
+     <strong>$${car.price}<small>/day</small></strong>
+    </div>
+    <div class="admin-car-specs">
+     <span>⚙ ${car.transmission}</span><span>👥 ${car.seats}</span><span>⛽ ${car.fuel}</span>
+    </div>
+    <div class="admin-car-actions" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:15px;">
+     <a href="car-details.html?car=${encodeURIComponent(car.id)}" class="admin-view-car">View Car</a>
+     <button type="button" onclick="editCar('${car.id}')" style="cursor:pointer;border:0;border-radius:6px;padding:10px 16px;background:#1f2937;color:#fff;font:inherit;">Edit Car</button>
+     <button type="button" onclick="toggleCarAvailability('${car.id}')" style="cursor:pointer;border:0;border-radius:6px;padding:10px 16px;background:${isAvailable ? '#b42318' : '#16803c'};color:#fff;font:inherit;">
+      ${isAvailable ? 'Mark Unavailable' : 'Mark Available'}
+     </button>
+     <button type="button" class="admin-delete-car" onclick="deleteCar('${car.id}')" aria-label="Delete ${car.name}">Delete Car</button>
+    </div>
+   </div>`;
+  carsGrid.appendChild(carCard);
+ });
+}
+
+function toggleCarAvailability(carId) {
+ const car = adminCars.find(function(item) { return item.id === carId; });
+ if (!car) {
+  alert("Car not found.");
+  return;
+ }
+ car.available = car.available === false;
+ localStorage.setItem("carRentCars", JSON.stringify(adminCars));
+ displayAdminCars();
+ alert(car.name + " is now " + (car.available ? "Available." : "Unavailable."));
+}
+
+function deleteCar(carId) {
+    const car = adminCars.find(function(item) {
+        return item.id === carId;
+    });
+
+    if (!car) {
+        alert("Car not found.");
+        return;
+    }
+
+    const confirmed = confirm(
+        'Are you sure you want to delete "' + car.name + '"? This will remove it from the car list saved in this browser.'
+    );
+    if (!confirmed) return;
+
+    adminCars = adminCars.filter(function(item) {
+        return item.id !== carId;
+    });
+
+    localStorage.setItem("carRentCars", JSON.stringify(adminCars));
+    displayAdminCars();
+    alert(car.name + " has been deleted.");
+}
+
+function addCar() {
+    const name = prompt("Enter the car name (for example, Honda CR-V):");
+    if (name === null) return;
+    const priceInput = prompt("Enter daily rental price in dollars:");
+    if (priceInput === null) return;
+    const category = prompt("Enter category (Economy, Luxury, or SUV):", "SUV");
+    if (category === null) return;
+    const image = prompt("Enter image path (for example, images/car4.jpg):", "images/car4.jpg");
+    if (image === null) return;
+    const transmission = prompt("Enter transmission:", "Automatic");
+    if (transmission === null) return;
+    const seats = prompt("Enter seating capacity:", "5 Seats");
+    if (seats === null) return;
+    const fuel = prompt("Enter fuel type:", "Petrol");
+    if (fuel === null) return;
+    const description = prompt("Enter a short description:", "Comfortable and reliable car for your journey.");
+    if (description === null) return;
+
+    const numericPrice = Number(priceInput);
+    if (!name.trim() || !image.trim() || !category.trim() || !transmission.trim() || !seats.trim() || !fuel.trim() || !description.trim() || !priceInput.trim() || !Number.isFinite(numericPrice) || numericPrice <= 0) {
+        alert("Please enter all car details and a price greater than zero.");
+        return;
+    }
+
+    const baseId = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "car";
+    let id = baseId;
+    let suffix = 2;
+    while (adminCars.some(function (car) { return car.id === id; })) {
+        id = baseId + "-" + suffix;
+        suffix++;
+    }
+
+    adminCars.push({ id: id, name: name.trim(), image: image.trim(), category: category.trim(), price: numericPrice, transmission: transmission.trim(), seats: seats.trim(), fuel: fuel.trim(), description: description.trim(), available: true });
+    localStorage.setItem("carRentCars", JSON.stringify(adminCars));
+    displayAdminCars();
+    alert("New car added! It is now saved and should appear on the customer Cars page after you refresh it. Make sure the image file exists at: " + image.trim());
+}
+
+function editCar(carId) {
+    const car = adminCars.find(function(item) {
+        return item.id === carId;
+    });
+
+    if (!car) {
+        alert("Car not found.");
+        return;
+    }
+
+    const newName = prompt("Enter car name:", car.name);
+    if (newName === null) return;
+
+    const newPrice = prompt("Enter daily rental price ($):", car.price);
+    if (newPrice === null) return;
+
+    const newCategory = prompt("Enter category (Economy, Luxury, or SUV):", car.category);
+    if (newCategory === null) return;
+
+    const newTransmission = prompt("Enter transmission:", car.transmission);
+    if (newTransmission === null) return;
+
+    const newSeats = prompt("Enter seating capacity:", car.seats);
+    if (newSeats === null) return;
+
+    const newFuel = prompt("Enter fuel type:", car.fuel);
+    if (newFuel === null) return;
+
+    if (
+        !newName.trim() ||
+        !newCategory.trim() ||
+        !newTransmission.trim() ||
+        !newSeats.trim() ||
+        !newFuel.trim() ||
+        newPrice.trim() === "" ||
+        !Number.isFinite(Number(newPrice)) ||
+        Number(newPrice) <= 0
+    ) {
+        alert("Please enter valid car details and a price greater than zero.");
+        return;
+    }
+
+    car.name = newName.trim();
+    car.price = Number(newPrice);
+    car.category = newCategory.trim();
+    car.transmission = newTransmission.trim();
+    car.seats = newSeats.trim();
+    car.fuel = newFuel.trim();
+
+    localStorage.setItem("carRentCars", JSON.stringify(adminCars));
+    alert("Car details saved. Customer pages will now show the updated information.");
+    displayAdminCars();
+}
+
+
+/* =========================================
+
+   INITIAL LOAD
+
+========================================= */
+
+
+
+updateStatistics();
+
+
+
+displayCustomers();
+
+
+
+displayBookings();
+
+displayAdminCars();
+
+
+
+</script>
+
+
+
+</body>
+
+
+
+</html>
